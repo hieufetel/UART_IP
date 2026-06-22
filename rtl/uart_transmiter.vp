@@ -1,0 +1,55 @@
+module uart_transmitter ( // CLK&RST
+                          input wire pclk,
+                          input wire presetn,
+                          input wire bclk,
+                          
+                          // FIFO
+                          input wire[7:0] tx_data,
+                          input wire      tx_empty_status,
+                          output wire     tx_rd,
+
+                          //UART setting
+                          input wire        osm_sel,
+                          input wire        eps,
+                          input wire        pen,
+                          input wire        stb,
+                          input wire [1:0]  wls,
+                          
+                          // UART IF
+                          output wire uart_txd
+                        );
+`protected 
+    MTI!#Uv;X}WZpj3{DIKanV5[\sXQ}ks*}+{jw}#<knN"rl_1'?Ii1~CANO@*n[_ZA_Q<3zl@^[3-
+    l~U$5jrkO6?E!!@V{,P^7E#iv,iUp?~d-j{{7#O#zaW$^Fjo{GKa,i;xO!rh5xK7_K>Wo{{+X{+I
+    GOZ>*1',e17IVxJUK'IKgO7,pp,=r$swmErkz?[R{As!5C~zm71YxeVIBW}r}hE\j>H^^vWUu!a1
+    @$Fi+;OlX!Zw7}o[--*e=vsQ_ps=GECCWC!rvi>q8V_z\sO2D4+xaBWT@!2{u@X+3$AvA_[-+2|Y
+    xC,=BamBNBe#5Z7o@ju3Jevp+?_IT5'HY27zzO@x=w>Dx[3{H8DvQijys@moK{$uKBY[CA!oO!H5
+    ?}Y>7r-WoDD7rA,mE5QKu'+,J-Gv/aY}k{wmA}?e_5?!]#Uu]9<{U]^\wX%0eY^A?Us>^;RQxoQ=
+    K*Qij\x*wD}p^m$G=}7\E?A>{wjWEO+1V'!o*Z+{I2K_UoXpw5^[mV*#GUO5yx3-w5DZ7/oD{7DB
+    o=5{ov/YSros2{I~~emo]lAI,v\KlC#*wm,]DcSjaT}l@$7wv\Z*ea^$AlAeB3pr[QA#I#kuR=^}
+    ~8>TX,t^a>Q$1AlLP2YTnkTn?xk1Q}<A{3o<wt\awVAj-lkzEiMwzp~sju1x(BeXw(TwA{7n7C7[
+    <?+QJu*l?jVW{TTnQ=VnxA'Te_2B>Xs2Tl$O{m}*Yi!I1z\Tp_lgjuA?kI2UI?<^mOu#a\lWjBQO
+    +B+oeJK$As[Q$1<aIpi+pi1Q9"Q'*kRXQ[XozUY5Iw$5{ov5@[-$!G[;~zDY+rTwoiAN.$@@T8,B
+    ikps+D@voQOZmsN"*@V^aOi-5]7;FLB)l{Dre+3]NmH\}fr'7upAYeo<7*!TBW7@&*KXuU\B^%>*
+    X2tUoXuC~xG.~U2$0!<wKx[=!;5YNl1Q*5{CuiC}?Y#r7]OVv^_YWZ$@'opx#^O<j'X'Ex9*JOu}
+    3[B{Q\>35F}iZBrv$*,7#@IKB*%BQV;6_J@WaTU\*l#[^Q3GpCK^=r->i[]KqQEkoUYDsTAJ<0Wv
+    K-KXZT[3T={\on@wzE67^<p:^U,@v3Iv_U$WB~j\9QDwW+sep^GnR7J*36fl~C}[JT^u1>3^~A!Y
+    _ss<\ZA(p5&xzna+GY}ETwzx3RuD'u2GVRTuoWuEZzJ1iYO?{K7xsao=A3;{w,e9{<}Hrqs_kpAG
+    $~ewW@Hvr'*!z'7i+^kTv\C=juED!7bm=Gjnp^xr5{^8c^QoxZaBEwjDJK>A'inT]G{OIW+1l{1A
+    {Z$#5:jAXAuT_#?{U}rAo;BX~='}BEsC\]XxsVJ[~$R$2zuTlI'B,WL^[s<5_@UW<R}^u_n:PHjV
+    Hj(X5z7xEC!1=!EC13#*AA^Z5Q[^;QYe#[p<-$VpK@kT}e~S0v$UY}pB;'k$KT*T<,_JJ,@^lRm'
+    @VD~_vT@^NuvXu3rrB]pD'^<wO8[]JE_s+[0]zJ2;VaX2A}Z/kEznljAH']IAiwJvB\e?vV#2Wx^
+    Dn\5?[;$~nR*jUUx@G*YVFl^{vY\o[Y'oRjk-Z1}>H-5nl#5jY{OsZoEu;ovljnYv,X[<$e<lz$=
+    {=su<3UYxYP-];pL]C"~\eWAw<u1BY!],2J^xp>Zj,1m<Z>6q[isH<a]{*o1UFE,ra<OD-DDD3Pk
+    X5U}5+ORXA@Qi-v'GzK)FK7-n[@r-B<AIjI'XCuaHG@mz2*{<$_ZE[woK}HzDj'pv[e'!^W-ZCJR
+    }5X^ukCs]O?s3,\3Al7ACls5Gjsp}O}+ac,R';/p!*uR1-Yrjk?ZaI-W[s_\#G*}s{@|x^<^7W^Q
+    ~r@HYIU_.Q9RJ$XECQnTe?-'o;}sQm=SVWTTt*xGR[$\af-+@KuIT3s#T2lsE,QrB]pHX]xj!!\p
+    e?8T*W1:fs'3O,Ci=K<H2]U\,\~;ZWB^l-UATW]!G,k|$\Z}v-QU=EGoyY1p32V_{K]2T$#-sRrW
+    uAQ#=GY~BY+=#,GKCpGu-A[5O^LhYS0Iwos|Pos!>R$IHHXAn<-~Vk}\]"ZBQrE+@]E>-sI#V+-+
+    \5k^X^kw}rH*w<^u>7-Ra!'OUHT+oHu5@Xu-e{B{omPmDUDhrD@Ut#<VX+G!*,woQ[?vr![~euTZ
+    EdRnvm+YUvV!~A2CrI#$*i?XWe*@'H$VIHB#WmBAUxQdW]w-1lKHYQ*2^B,eFp+=o^3VlUYux#AD
+    w!Cj#\_[]R$AoupzQS#sk2'im#G3jVJA{3X{v[\2H\@HjU]7
+`endprotected
+endmodule
+
+

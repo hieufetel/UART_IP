@@ -1,0 +1,57 @@
+# vsim -sv_seed 286016 -coverage -coveranalysis -voptargs="+acc" -assertdebug -c testbench -do "coverage save -codeAll -cvg -onexit ff_overflow_test_286016.ucdb; log -r /*;run -all;" -l ff_overflow_test_286016.log "+UVM_TESTNAME=ff_overflow_test" "+UVM_VERBOSITY=UVM_HIGH" 
+# Start time: 23:49:09 on Jun 19,2026
+# Loading /tmp/duchieu_1603@ictc-eda-ldap.ipa.test_dpi_102809/linux_x86_64_gcc-11/export_tramp.so
+# ** Note: (vsim-8009) Loading existing optimized design _opt
+# //  Questa Sim-64
+# //  Version 10.6d_1 linux_x86_64 Apr 11 2018
+# //
+# //  Copyright 1991-2018 Mentor Graphics Corporation
+# //  All Rights Reserved.
+# //
+# //  QuestaSim and its associated documentation contain trade
+# //  secrets and commercial or financial information that are the property of
+# //  Mentor Graphics Corporation and are privileged, confidential,
+# //  and exempt from disclosure under the Freedom of Information Act,
+# //  5 U.S.C. Section 552. Furthermore, this information
+# //  is prohibited from disclosure under the Trade Secrets Act,
+# //  18 U.S.C. Section 1905.
+# //
+# Loading sv_std.std
+# Loading work.ahb_if(fast)
+# Loading work.uvm_pkg(fast)
+# Loading work.uart_register_pkg(fast)
+# ** Note: (vsim-8785) UVM-aware debugging capabilities will be disabled since no compiled "questa_uvm_pkg" can be found.
+# This also means that later if you turn on UVM-aware debugging your debug simulations may have
+# different random seeds from your non-debug simulations.
+# Loading work.ahb_pkg(fast)
+# Loading work.uart_regmodel_pkg(fast)
+# Loading work.uart_if(fast)
+# Loading work.uart_pkg(fast)
+# Loading work.seq_pkg(fast)
+# Loading work.env_pkg(fast)
+# Loading work.test_pkg(fast)
+# Loading work.testbench(fast)
+# Loading work.ahb_if(fast)
+# Loading work.uart_if(fast)
+# Loading work.uart_top(fast)
+# Loading work.cmsdk_ahb_to_apb(fast)
+# Loading work.apb_decoder(fast)
+# Loading work.uart_fifo(fast)
+# Loading work.uart_transmitter(fast)
+# Loading work.uart_receiver(fast)
+# Loading work.uart_interrupt(fast)
+# Loading work.baud_generator(fast)
+# ** Error: (vsim-3567) ./../tb/uart_scoreboard.sv(2): No field named 'write_uart_dut_tx'.
+#    Time: 0 ps  Iteration: 0  Region: /env_pkg::uvm_analysis_imp_uart_dut_tx #(uart_pkg::uart_transaction, env_pkg::uart_coverage #(0, 4, 8, 12, 16, 20, 24, 28)) File: ./../tb/env_pkg.sv
+# ** Error: (vsim-3567) ./../tb/uart_scoreboard.sv(2): No field named 'write_uart_dut_tx'.
+#    Time: 0 ps  Iteration: 0  Region: /env_pkg::uvm_analysis_imp_uart_dut_tx #(uart_pkg::uart_transaction, env_pkg::uart_coverage #(0, 4, 8, 12, 16, 20, 24, 28)) File: ./../tb/env_pkg.sv
+# ** Error: (vsim-3567) ./../tb/uart_scoreboard.sv(3): No field named 'write_uart_dut_rx'.
+#    Time: 0 ps  Iteration: 0  Region: /env_pkg::uvm_analysis_imp_uart_dut_rx #(uart_pkg::uart_transaction, env_pkg::uart_coverage #(0, 4, 8, 12, 16, 20, 24, 28)) File: ./../tb/env_pkg.sv
+# ** Error: (vsim-3567) ./../tb/uart_scoreboard.sv(3): No field named 'write_uart_dut_rx'.
+#    Time: 0 ps  Iteration: 0  Region: /env_pkg::uvm_analysis_imp_uart_dut_rx #(uart_pkg::uart_transaction, env_pkg::uart_coverage #(0, 4, 8, 12, 16, 20, 24, 28)) File: ./../tb/env_pkg.sv
+# Compiling /tmp/duchieu_1603@ictc-eda-ldap.ipa.test_dpi_102809/linux_x86_64_gcc-5.3.0/exportwrapper.c
+# Compiling /tmp/duchieu_1603@ictc-eda-ldap.ipa.test_dpi_102809/linux_x86_64_gcc-11/exportwrapper.c
+# Loading /tmp/duchieu_1603@ictc-eda-ldap.ipa.test_dpi_102809/linux_x86_64_gcc-11/vsim_auto_compile.so
+# Error loading design
+# End time: 23:49:11 on Jun 19,2026, Elapsed time: 0:00:02
+# Errors: 4, Warnings: 0
