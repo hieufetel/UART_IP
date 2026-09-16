@@ -1,4 +1,4 @@
-# UART IP Verification — Final Project
+# UART IP Verification
 
 A complete UVM-based functional verification environment for a UART IP (RTL revision 2.0), written in SystemVerilog and simulated with QuestaSim/ModelSim.
 
