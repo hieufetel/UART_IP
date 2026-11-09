@@ -1,6 +1,6 @@
 ## -------------------------------------------------------------
-# This file created by Huy Nguyen
-# Updated date: 01/09/2024
+# This file created by Hieu Hoang
+# Updated date: 01/09/2026
 # Example run string: make TESTNAME={name_of_testcase} {optional}
 #		     make run TESTNAME=ahb_base_test 
 ## -------------------------------------------------------------
